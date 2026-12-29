@@ -45,7 +45,7 @@ func main() {
 		log.Fatalf("subscribe: %v", err)
 	}
 
-	limiter := ratelimit.NewTokenBucket(20, 10) // burst of 20, refills at 10/sec
+	limiter := ratelimit.NewTokenBucket(200, 100) // burst of 200, refills at 100/sec
 	h := handler.New(b, m, limiter)
 
 	srv := &http.Server{
